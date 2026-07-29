@@ -80,9 +80,18 @@ runs:
             exit 1
           fi
 
-          cat "$IMAGE_DIR/$DTB_PATH/${GENERATE_CHIP}/"*.dtb > "$IMAGE_DIR/dtb"
-          cp -fp "$IMAGE_DIR/dtb" tmp/
-          echo "[+] Generated ${GENERATE_CHIP} DTB."
+          if [[ "${CUSTOM_DTB:-}" == "true" ]]; then
+            if [[ -z "${DTB_NAME:-}" ]]; then
+              echo "::error::CUSTOM_DTB is enabled but DTB_NAME is not set."
+              exit 1
+            fi
+            cp -fp "$IMAGE_DIR/$DTB_PATH/${GENERATE_CHIP}/${DTB_NAME}.dtb" tmp/dtb
+            echo "[+] Copied custom DTB ${DTB_NAME}.dtb as dtb!"
+          else
+            cat "$IMAGE_DIR/$DTB_PATH/${GENERATE_CHIP}/"*.dtb > "$IMAGE_DIR/dtb"
+            cp -fp "$IMAGE_DIR/dtb" tmp/
+            echo "[+] Generated ${GENERATE_CHIP} DTB."
+          fi
         else
           echo "[-] dtb/dtb.img not found (may not be needed for this device)."
         fi
@@ -171,9 +180,18 @@ runs:
             exit 1
           fi
 
-          cat "$IMAGE_DIR/$DTB_PATH/${GENERATE_CHIP}/"*.dtb > "$IMAGE_DIR/dtb"
-          cp -fp "$IMAGE_DIR/dtb" out/dtb
-          echo "[+] Generated ${GENERATE_CHIP} dtb."
+          if [[ "${CUSTOM_DTB:-}" == "true" ]]; then
+            if [[ -z "${DTB_NAME:-}" ]]; then
+              echo "::error::CUSTOM_DTB is enabled but DTB_NAME is not set."
+              exit 1
+            fi
+            cp -fp "$IMAGE_DIR/$DTB_PATH/${GENERATE_CHIP}/${DTB_NAME}.dtb" out/dtb
+            echo "[+] Copied custom DTB ${DTB_NAME}.dtb as out/dtb!"
+          else
+            cat "$IMAGE_DIR/$DTB_PATH/${GENERATE_CHIP}/"*.dtb > "$IMAGE_DIR/dtb"
+            cp -fp "$IMAGE_DIR/dtb" out/dtb
+            echo "[+] Generated ${GENERATE_CHIP} dtb."
+          fi
         else
           echo "[-] dtb not found (may not be needed for this device)."
         fi
