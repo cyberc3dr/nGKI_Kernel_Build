@@ -251,7 +251,7 @@ runs:
           echo "[+] Necessary configuration items have been enabled for KPM."
         fi
 
-    - name: Set KSU and SUSFS for DEFCONFIG
+    - name: Set KSU for DEFCONFIG
       shell: bash
       working-directory: device_kernel
       run: |
@@ -259,31 +259,3 @@ runs:
         DEFCONFIG_FILE="./arch/${KERNEL_ARCH}/configs/${DEFCONFIG_NAME}"
 
         echo "CONFIG_KSU=y" >> "$DEFCONFIG_FILE"
-
-        # Manual hook when SUSFS is disabled
-        if [[ "${KERNELSU_SOURCE:-}" == *rsuntk* || "${KERNELSU_SOURCE:-}" == *Next* || "${KERNELSU_SOURCE:-}" == *BakaSU* || \
-              "${KERNELSU_AUTO_FORK:-}" == "rsuntk" || "${KERNELSU_AUTO_FORK:-}" == "next" || "${KERNELSU_AUTO_FORK:-}" == "bakasu" ]]; then
-          if [[ "${SUSFS_ENABLE:-}" != "true" ]]; then
-            echo "CONFIG_KSU_MANUAL_HOOK=y" >> "$DEFCONFIG_FILE"
-          fi
-        fi
-
-        if [[ "${KERNELSU_SOURCE:-}" == *blackslashxx* || "${KERNELSU_AUTO_FORK:-}" == "xxksu" ]]; then
-          echo "CONFIG_KSU_KPROBES_KSUD=n" >> "$DEFCONFIG_FILE"
-        fi
-
-        if [[ "${KERNELSU_SOURCE:-}" == *SukiSU* || "${KERNELSU_SOURCE:-}" == *BakaSU* || \
-              "${KERNELSU_AUTO_FORK:-}" == "sukisu" || "${KERNELSU_AUTO_FORK:-}" == "bakasu" ]]; then
-          if [[ "${SUSFS_ENABLE:-}" == "true" ]]; then
-            echo "CONFIG_KSU_SUSFS=y" >> "$DEFCONFIG_FILE"
-          else
-            echo "CONFIG_KSU_SUSFS=n" >> "$DEFCONFIG_FILE"
-          fi
-        fi
-
-        # KernelSU-Next allowlist workaround for kernels < 5.10
-        if [[ "${KERNELSU_SOURCE:-}" == *Next* || "${KERNELSU_AUTO_FORK:-}" == "next" ]]; then
-          if (( FIRST_VERSION < 5 || (FIRST_VERSION == 5 && SECOND_VERSION < 10) )); then
-            echo "CONFIG_KSU_ALLOWLIST_WORKAROUND=y" >> "$DEFCONFIG_FILE"
-          fi
-        fi
