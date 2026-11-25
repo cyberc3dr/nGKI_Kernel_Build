@@ -141,10 +141,11 @@ runs:
           case "$KERNELSU_AUTO_FORK" in
             xxksu)
               if [[ "${SUSFS_ENABLE:-}" == "true" ]]; then
-                echo "::error::xxksu doesn't support SUSFS!"
-                exit 1
+                KSU_BRANCH="xx"
+              else
+                KSU_BRANCH="xx^1"
               fi
-              AUTHOR="RexxSU"; REPO="KernelSU"; ORIGIN_BRANCH="rebase"; KSU_BRANCH="rebase"; FOLDER="KernelSU"
+              AUTHOR="midori01"; REPO="KernelSU"; ORIGIN_BRANCH="main"; FOLDER="KernelSU"
               ;;
             rsuntk)
               if [[ "${SUSFS_ENABLE:-}" == "true" ]]; then
