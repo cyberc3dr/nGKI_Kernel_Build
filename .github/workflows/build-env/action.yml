@@ -171,7 +171,7 @@ runs:
 
             echo "::group::[+] Starting install base packages..."
             $SUDO apt update
-            $SUDO apt install -y git ccache automake flex lzop bison gperf build-essential zip curl zlib1g-dev g++-multilib libxml2-utils bzip2 libbz2-dev libbz2-1.0 libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev liblz4-tool make optipng maven libssl-dev pwgen libswitch-perl policycoreutils minicom libxml-sax-base-perl libxml-simple-perl bc libc6-dev-i386 lib32ncurses5-dev libx11-dev lib32z-dev libgl1-mesa-dev xsltproc unzip device-tree-compiler wget cpio lz4 libz3-4 elfutils p7zip p7zip-full libtinfo5
+            $SUDO apt install -y git ccache automake flex lzop bison gperf build-essential zip curl zlib1g-dev g++-multilib libxml2-utils bzip2 libbz2-dev libbz2-1.0 libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev liblz4-tool make optipng maven libssl-dev pwgen libswitch-perl policycoreutils minicom libxml-sax-base-perl libxml-simple-perl bc libc6-dev-i386 lib32ncurses5-dev libx11-dev lib32z-dev libgl1-mesa-dev xsltproc unzip device-tree-compiler wget cpio lz4 libz3-4 elfutils p7zip p7zip-full libtinfo5 pahole
             echo "::endgroup::"
 
             build_coccinelle
@@ -184,7 +184,7 @@ runs:
             $SUDO apt update
             EXTRA_PKGS="liblz4-tool"
             [ "$SYSTEM_VERSION" = "latest" ] && EXTRA_PKGS=""
-            $SUDO apt install -y git ccache automake flex lzop bison gperf build-essential zip curl zlib1g-dev g++-multilib libxml2-utils bzip2 libbz2-dev libbz2-1.0 libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev make optipng maven libssl-dev pwgen libswitch-perl policycoreutils minicom libxml-sax-base-perl libxml-simple-perl bc libc6-dev-i386 libx11-dev lib32z-dev libgl1-mesa-dev xsltproc unzip device-tree-compiler cpio lz4 libz3-4 elfutils zstd libc6 binutils gcc g++ p7zip p7zip-full $EXTRA_PKGS
+            $SUDO apt install -y git ccache automake flex lzop bison gperf build-essential zip curl zlib1g-dev g++-multilib libxml2-utils bzip2 libbz2-dev libbz2-1.0 libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev make optipng maven libssl-dev pwgen libswitch-perl policycoreutils minicom libxml-sax-base-perl libxml-simple-perl bc libc6-dev-i386 libx11-dev lib32z-dev libgl1-mesa-dev xsltproc unzip device-tree-compiler cpio lz4 libz3-4 elfutils zstd libc6 binutils gcc g++ p7zip p7zip-full pahole $EXTRA_PKGS
             echo "::endgroup::"
 
             if [ "$SYSTEM_VERSION" = "latest" ]; then
@@ -204,7 +204,7 @@ runs:
             echo "::group::[+] Starting install base packages..."
             pacman-key --init
             pacman -Syyu --noconfirm
-            pacman -S --noconfirm git base-devel systemd wget rustup curl patch ccache automake flex lzop bison gperf zip bzip2 squashfs-tools pngcrush schedtool make optipng maven pwgen minicom bc unzip 7zip zstd binutils gcc which libxml2-legacy dtc cpio lz4 z3 elfutils libxml2
+            pacman -S --noconfirm git base-devel systemd wget rustup curl patch ccache automake flex lzop bison gperf zip bzip2 squashfs-tools pngcrush schedtool make optipng maven pwgen minicom bc unzip 7zip zstd binutils gcc which libxml2-legacy dtc cpio lz4 z3 elfutils libxml2 pahole
             echo "::endgroup::"
 
             echo "::group::[+] Starting install coccinelle..."
