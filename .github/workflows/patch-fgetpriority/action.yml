@@ -7,6 +7,11 @@ runs:
         if: env.FGETPRIORITY_ENABLE == 'true'
         shell: bash
         run: |
+          if [[ "${{ env.KERNELSU_SOURCE }}" == *backslashxx* ]] || [[ "${{ env.KERNELSU_AUTO_FORK }}" == "xxksu" ]]; then
+            echo "[+] fgetpriority is built into KernelSU."
+            exit 0
+          fi
+
           cd $GITHUB_WORKSPACE/device_kernel/
 
           # Check if fgetpriority is not already present in drivers/Kconfig
