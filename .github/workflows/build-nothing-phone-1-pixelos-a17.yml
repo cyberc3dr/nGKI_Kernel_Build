@@ -13,7 +13,7 @@ env:
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1"
 
   KERNEL_SOURCE : "https://github.com/PixelOS-Devices/android_kernel_nothing_sm7325"
-  KERNEL_BRANCH : "seventeen"
+  KERNEL_BRANCH : "seventeen-qpr2"
 
   CLANG_SOURCE : "https://github.com/bachnxuan/aosp_clang_mirror/releases/download/clang-r596125-15071444/clang-r596125.tar.gz"
   CLANG_BRANCH : "lineage-20.0"
